@@ -5221,7 +5221,7 @@ WheelCollider:
     damper: 4000
     targetPosition: 0.38
   m_SuspensionDistance: 0.3
-  m_ForceAppPointDistance: 0
+  m_ForceAppPointDistance: 0.18
   m_Mass: 20
   m_WheelDampingRate: 0.4
   m_ForwardFriction:
@@ -5229,13 +5229,13 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.8
     m_AsymptoteValue: 0.5
-    m_Stiffness: 1.1
+    m_Stiffness: 1.4
   m_SidewaysFriction:
     m_ExtremumSlip: 0.1
     m_ExtremumValue: 0.8
     m_AsymptoteSlip: 0.6
     m_AsymptoteValue: 0.8
-    m_Stiffness: 0.6
+    m_Stiffness: 0.9
   m_Enabled: 1
 --- !u!1 &4247979995668722017
 GameObject:
@@ -5314,7 +5314,7 @@ WheelCollider:
     damper: 4000
     targetPosition: 0.38
   m_SuspensionDistance: 0.3
-  m_ForceAppPointDistance: 0
+  m_ForceAppPointDistance: 0.18
   m_Mass: 20
   m_WheelDampingRate: 0.4
   m_ForwardFriction:
@@ -5322,13 +5322,13 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.8
     m_AsymptoteValue: 0.5
-    m_Stiffness: 1.1
+    m_Stiffness: 1.4
   m_SidewaysFriction:
     m_ExtremumSlip: 0.1
     m_ExtremumValue: 0.8
     m_AsymptoteSlip: 0.6
     m_AsymptoteValue: 0.8
-    m_Stiffness: 0.6
+    m_Stiffness: 0.9
   m_Enabled: 1
 --- !u!1 &5379524846497696372
 GameObject:
@@ -5376,7 +5376,7 @@ WheelCollider:
     damper: 4000
     targetPosition: 0.38
   m_SuspensionDistance: 0.3
-  m_ForceAppPointDistance: 0
+  m_ForceAppPointDistance: 0.18
   m_Mass: 20
   m_WheelDampingRate: 0.4
   m_ForwardFriction:
@@ -5384,13 +5384,13 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.8
     m_AsymptoteValue: 0.5
-    m_Stiffness: 1.1
+    m_Stiffness: 1.4
   m_SidewaysFriction:
     m_ExtremumSlip: 0.1
     m_ExtremumValue: 0.8
     m_AsymptoteSlip: 0.6
     m_AsymptoteValue: 0.8
-    m_Stiffness: 0.6
+    m_Stiffness: 0.9
   m_Enabled: 1
 --- !u!1 &6184820742565752651
 GameObject:
@@ -5406,6 +5406,7 @@ GameObject:
   - component: {fileID: 1843762646}
   - component: {fileID: 6184820742565752649}
   - component: {fileID: 7056908674095413977}
+  - component: {fileID: 412428308}
   m_Layer: 0
   m_Name: KartV2
   m_TagString: Player
@@ -5488,6 +5489,7 @@ MonoBehaviour:
   m_SteeringSpeed: 35
   m_MaxSteeringAngle: 30
   m_TopSpeed: 18
+  currentPitch: 0
 --- !u!114 &6184820742565752649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5522,6 +5524,102 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Id: 60899012-3f47-4ac2-8135-a9854fae24be
+--- !u!82 &412428308
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6184820742565752651}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: ca2ca9b62a97921498cbaeaf1e71fbff, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.92
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &6202047694233318944
 GameObject:
   m_ObjectHideFlags: 0
@@ -15313,7 +15411,7 @@ WheelCollider:
     damper: 4000
     targetPosition: 0.38
   m_SuspensionDistance: 0.3
-  m_ForceAppPointDistance: 0
+  m_ForceAppPointDistance: 0.18
   m_Mass: 20
   m_WheelDampingRate: 0.4
   m_ForwardFriction:
@@ -15321,13 +15419,13 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.8
     m_AsymptoteValue: 0.5
-    m_Stiffness: 1.1
+    m_Stiffness: 1.4
   m_SidewaysFriction:
     m_ExtremumSlip: 0.1
     m_ExtremumValue: 0.8
     m_AsymptoteSlip: 0.6
     m_AsymptoteValue: 0.8
-    m_Stiffness: 0.6
+    m_Stiffness: 0.9
   m_Enabled: 1
 --- !u!1 &8663133709304339250
 GameObject:
@@ -20905,12 +21003,6 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: de3a426817a53f042b025b2b8a23d4dc, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d3aa50a8114db7a4e95c5cb29a283ac4, type: 3}
---- !u!4 &5750485378974909064 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 400020, guid: d3aa50a8114db7a4e95c5cb29a283ac4,
-    type: 3}
-  m_PrefabInstance: {fileID: 5750485378975307804}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5750485378974909086 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400002, guid: d3aa50a8114db7a4e95c5cb29a283ac4,
@@ -20920,6 +21012,12 @@ Transform:
 --- !u!4 &5750485378974909072 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400012, guid: d3aa50a8114db7a4e95c5cb29a283ac4,
+    type: 3}
+  m_PrefabInstance: {fileID: 5750485378975307804}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5750485378974909064 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400020, guid: d3aa50a8114db7a4e95c5cb29a283ac4,
     type: 3}
   m_PrefabInstance: {fileID: 5750485378975307804}
   m_PrefabAsset: {fileID: 0}
@@ -20999,6 +21097,11 @@ PrefabInstance:
         type: 3}
       propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
       value: 0.991
+      objectReference: {fileID: 0}
+    - target: {fileID: 5690860426676778417, guid: ec5cb92a3a3d940e48635d86be0448cc,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5690860426676778417, guid: ec5cb92a3a3d940e48635d86be0448cc,
         type: 3}

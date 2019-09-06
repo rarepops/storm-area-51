@@ -5,6 +5,7 @@ using UnityEngine;
 public class AlienSpawnerEnd : MonoBehaviour
 {
     public GameObject alienPrefab;
+    public Terrain terrain;
 
     void Start()
     {
@@ -28,7 +29,8 @@ public class AlienSpawnerEnd : MonoBehaviour
     {
         var prefab = Instantiate(alienPrefab);
         var pos = transform.position + Random.insideUnitSphere * 10;
-        prefab.transform.position = new Vector3(pos.x, transform.position.y, pos.z);
+        var newY = terrain.SampleHeight(pos);
+        prefab.transform.position = new Vector3(pos.x, newY, pos.z);
         prefab.transform.localEulerAngles = new Vector3(0, Random.Range(0, 360), 0);
         prefab.transform.parent = transform;
     }

@@ -105,6 +105,8 @@ public class KartMovementV2 : MonoBehaviour, IKartInfoV2
 
     AudioSource Engine;
 
+    public float currentPitch;
+
     void Start()
     {
         Engine = GetComponent<AudioSource>();
@@ -123,19 +125,19 @@ public class KartMovementV2 : MonoBehaviour, IKartInfoV2
 
         WFR.transform.localEulerAngles = new Vector3(0, m_CurrentSteering, 0);
         WFL.transform.localEulerAngles = new Vector3(0, m_CurrentSteering, 0);
-        WCBR.motorTorque = m_Acceleration * 350;
-        WCBL.motorTorque = m_Acceleration * 350;
-        WCFR.motorTorque = m_Acceleration * 450;
-        WCFL.motorTorque = m_Acceleration * 450;
+        WCBR.motorTorque = m_Acceleration * 450 * Mathf.Clamp01((TopSpeed / Mathf.Abs(Vector3.Dot(rb.velocity, transform.forward))));
+        WCBL.motorTorque = m_Acceleration * 450 * Mathf.Clamp01((TopSpeed / Mathf.Abs(Vector3.Dot(rb.velocity, transform.forward))));
+        WCFR.motorTorque = m_Acceleration * 650 * Mathf.Clamp01((TopSpeed / Mathf.Abs(Vector3.Dot(rb.velocity, transform.forward))));
+        WCFL.motorTorque = m_Acceleration * 650 * Mathf.Clamp01((TopSpeed / Mathf.Abs(Vector3.Dot(rb.velocity, transform.forward))));
 
         var boosting = false;
         if (Input.GetKey(KeyCode.LeftShift) && Acceleration == 1)
         {
             boosting = true;
-            WCBR.motorTorque = m_Acceleration * 450;
-            WCBL.motorTorque = m_Acceleration * 450;
-            WCFR.motorTorque = m_Acceleration * 650;
-            WCFL.motorTorque = m_Acceleration * 650;
+            WCBR.motorTorque = m_Acceleration * 550 * Mathf.Clamp01((TopSpeed * 1.25f / Mathf.Abs(Vector3.Dot(rb.velocity, transform.forward))));
+            WCBL.motorTorque = m_Acceleration * 550 * Mathf.Clamp01((TopSpeed * 1.25f / Mathf.Abs(Vector3.Dot(rb.velocity, transform.forward))));
+            WCFR.motorTorque = m_Acceleration * 850 * Mathf.Clamp01((TopSpeed * 1.25f / Mathf.Abs(Vector3.Dot(rb.velocity, transform.forward))));
+            WCFL.motorTorque = m_Acceleration * 850 * Mathf.Clamp01((TopSpeed * 1.25f / Mathf.Abs(Vector3.Dot(rb.velocity, transform.forward))));
         }
 
         if (Input.GetKey(KeyCode.Space))
@@ -145,10 +147,10 @@ public class KartMovementV2 : MonoBehaviour, IKartInfoV2
             WCFL.motorTorque = 0;
             WCFR.motorTorque = 0;
 
-            WCBL.brakeTorque = 500;
-            WCBR.brakeTorque = 500;
-            WCFL.brakeTorque = 200;
-            WCFR.brakeTorque = 200;
+            WCBL.brakeTorque = 800;
+            WCBR.brakeTorque = 800;
+            WCFL.brakeTorque = 600;
+            WCFR.brakeTorque = 600;
         }
         else
         {
@@ -158,7 +160,7 @@ public class KartMovementV2 : MonoBehaviour, IKartInfoV2
             WCFR.brakeTorque = 0;
         }
 
-        rb.AddForce(Vector3.up * 160 * rb.velocity.magnitude);
+        rb.AddForce(Vector3.up * -160 * rb.velocity.magnitude);
 
 
         if (transform.position.y < -50)
@@ -166,7 +168,10 @@ public class KartMovementV2 : MonoBehaviour, IKartInfoV2
             SceneManager.LoadScene("EndGame");
         }
 
-        Engine.pitch = 1.25f + (Mathf.Abs(m_Acceleration) / 2f * (rb.velocity.magnitude / TopSpeed))*(boosting?1.25f:1f);
+        var targetPitch = 1.25f + (Mathf.Abs(m_Acceleration) / 2f * (rb.velocity.magnitude / TopSpeed)) * (boosting ? 1.5f : 1f);
+        currentPitch = Mathf.Lerp(currentPitch, targetPitch, Time.deltaTime);
+
+        Engine.pitch = currentPitch;
     }
 
 
