@@ -6,6 +6,8 @@
 [Oo]bj/
 [Bb]uild/
 [Bb]uilds/
+# WebGL build output for this project
+/Area51/
 [Uu]nity[Pp]ackage[Mm]anager/
 [Ll]ogs/
 *.pidb.meta
